@@ -1,6 +1,6 @@
 # Complaint Radar
 
-[![Live](https://img.shields.io/badge/Try_the_prototype-open-c6ff3d?style=flat-square&logo=githubpages&logoColor=black)](https://abhinavspambox.github.io/projects/complaint-radar/prototype.html) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Live](https://img.shields.io/badge/Try_the_prototype-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinavspambox.github.io/projects/complaint-radar/prototype.html) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **Credit cards became the second-largest complaint category at the RBI Ombudsman in FY25.** This project turns that data into an in-app dispute tracker, built as a clickable prototype with a usability test plan.
 
