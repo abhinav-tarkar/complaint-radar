@@ -1,10 +1,10 @@
 # Complaint Radar
 
-[![Live](https://img.shields.io/badge/Try_the_prototype-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinavspambox.github.io/projects/complaint-radar/prototype.html) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Live](https://img.shields.io/badge/Try_the_prototype-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinav-tarkar.github.io/projects/complaint-radar/prototype.html) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **Credit cards became the second-largest complaint category at the RBI Ombudsman in FY25.** This project turns that data into an in-app dispute tracker, built as a clickable prototype with a usability test plan.
 
-[**Try the prototype**](https://abhinavspambox.github.io/projects/complaint-radar/prototype.html) · [Live dashboard](https://abhinavspambox.github.io/projects/complaint-radar/) · [Portfolio](https://abhinavspambox.github.io/)
+[**Try the prototype**](https://abhinav-tarkar.github.io/projects/complaint-radar/prototype.html) · [Live dashboard](https://abhinav-tarkar.github.io/projects/complaint-radar/) · [Portfolio](https://abhinav-tarkar.github.io/)
 
 ![Dispute tracker prototype](docs/prototype.png)
 
@@ -34,12 +34,12 @@ Five cardholders, five tasks: find status, understand interest on a disputed amo
 
 ## How to use
 
-**1. View it online (no setup).** Open the [clickable prototype](https://abhinavspambox.github.io/projects/complaint-radar/prototype.html). It works on phones and desktops.
+**1. View it online (no setup).** Open the [clickable prototype](https://abhinav-tarkar.github.io/projects/complaint-radar/prototype.html). It works on phones and desktops.
 
 **2. Run it on your computer.** You need [Python 3](https://www.python.org/downloads/). Nothing else to install: the script uses only the standard library.
 
 ```bash
-git clone https://github.com/abhinavspambox/complaint-radar.git
+git clone https://github.com/abhinav-tarkar/complaint-radar.git
 cd complaint-radar
 python3 analysis.py        # on Windows: python analysis.py
 ```
@@ -50,7 +50,7 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 
 **Try the prototype as a test participant would.** Open `prototype.html` and attempt the five tasks from the usability test plan above: find a dispute's status, understand interest on a disputed amount, raise a dispute, spot a delayed step, and get a credit balance back. It uses sample data only, so nothing you click is real.
 
-**3. Reuse the data.** The CSV files open in Excel or Google Sheets and load with one line of pandas. Every row has a `source_url`, so you can check any number against the original release. For the same data across all projects, see [India Payments Data](https://github.com/abhinavspambox/india-payments-data).
+**3. Reuse the data.** The CSV files open in Excel or Google Sheets and load with one line of pandas. Every row has a `source_url`, so you can check any number against the original release. For the same data across all projects, see [India Payments Data](https://github.com/abhinav-tarkar/india-payments-data).
 
 ## Files
 
@@ -62,4 +62,4 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 
 ---
 
-Part of [Abhinav Kumar Tarkar's product portfolio](https://abhinavspambox.github.io/). Figures are compiled from public RBI and NPCI releases as reported in the press; every row links to its source. Product proposals are my own and do not reflect any employer's plans.
+Part of [Abhinav Kumar Tarkar's product portfolio](https://abhinav-tarkar.github.io/). Figures are compiled from public RBI and NPCI releases as reported in the press; every row links to its source. Product proposals are my own and do not reflect any employer's plans.
