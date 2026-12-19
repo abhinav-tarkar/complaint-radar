@@ -7,7 +7,7 @@
 <meta name="description" content="RBI Ombudsman FY25: credit cards are the second-largest complaint category. An in-app dispute tracker that keeps disputes out of the ombudsman queue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light}
 /* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
@@ -83,10 +83,36 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
 .story{font-family:var(--f-mono); font-size:.88rem; background:var(--accent-soft); padding:var(--s3) var(--s4); border-radius:8px}
 @media (max-width:760px){ .grid2{grid-template-columns:1fr} }
 </style>
+<style id="minimal-theme">
+/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
+   Same fonts, quiet lowercase labels, no entrance animation. */
+:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
+  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
+  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
+:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600; letter-spacing:-.02em}
+.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
+table th{text-transform:lowercase; letter-spacing:0}
+/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
+body a{color:inherit; text-decoration-color:var(--line)}
+body a:hover{text-decoration-color:currentColor}
+body .kpi b{color:var(--ink); font-weight:500}
+body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
+body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+body .btn:hover{filter:none}
+body .btn.ghost:hover{border-color:var(--ink)}
+body .chip.work{background:var(--subtle); color:var(--ink)}
+body .answer{border-left-color:var(--ink); background:transparent}
+.rise{animation:none}
+a{text-underline-offset:3px}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="https://abhinav-tarkar.github.io/">← Back to portfolio</a>
+  <a class="back" href="../../index.html">← Back to portfolio</a>
   <header class="phead">
     <div class="eyebrow">Project 03 · Customer experience · RBI Ombudsman Annual Report 2024-25</div>
     <h1>Designing credit card disputes out of the ombudsman queue</h1>
@@ -149,9 +175,14 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
     <div class="links"><a class="btn" href="prototype.html">Open the clickable prototype</a></div>
     <p>The plan: 5 cardholders who raised a dispute in the last year, 5 tasks each, with time and success recorded. The design changes wherever two or more people fail the same task. The tasks are listed beside the prototype.</p>
     <p class="src">Testing status: not yet run. Results will be added here.</p>
+    <h2 id="ops">The operations side</h2>
+    <p>A promised date only helps if the team can keep it. So the tracker has a second screen for the disputes team: one queue of every open dispute, ranked by time left before its current step misses its SLA, with breaches first and repeat callers breaking ties. It also shows what the cardholder was told, so a delay never surprises the person handling it.</p>
+    <p>This comes from my own work. In customer care I cut response time by 30% by re-prioritising the case queue, and at Axis Bank I built dashboards tracking case volumes, turnaround time and SLA adherence. This view puts that same discipline into the product.</p>
+    <div class="links"><a class="btn" href="ops.html">Open the operations queue</a></div>
+    <p class="src">Sample data and illustrative SLAs.</p>
 
     <h2>Method</h2>
-    <p>Category shares and counts come from RBI's Annual Report of the Ombudsman Scheme 2024-25. FY24 credit card complaints (42,328) are derived by dividing the FY25 count by 1.2004. The data and the script are in this folder; the SQL version is in the <a href="https://github.com/abhinav-tarkar/sql-workbench">data workbench</a>.</p>
+    <p>Category shares and counts come from RBI's Annual Report of the Ombudsman Scheme 2024-25. FY24 credit card complaints (42,328) are derived by dividing the FY25 count by 1.2004. The data and the script are in this folder; the SQL version is in the <a href="../../sql/index.html">data workbench</a>.</p>
   </div>
 
   <footer>
