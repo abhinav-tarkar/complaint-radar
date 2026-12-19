@@ -26,6 +26,10 @@ An in-app dispute tracker with stage-by-stage status, an SLA countdown that turn
 
 **North star:** ombudsman escalations per 10,000 cards. **Guardrails:** chargeback loss rate, time to first response, CSAT.
 
+## The operations side
+
+A promised date only helps if the team can keep it. [`ops.html`](https://abhinav-tarkar.github.io/projects/complaint-radar/ops.html) is the disputes team's queue: every open dispute ranked by time left before its current step misses its SLA, breaches first, repeat callers breaking ties, with what the cardholder was told beside each one. Sample data and illustrative SLAs.
+
 ## Usability test plan
 
 Five cardholders, five tasks: find status, understand interest on a disputed amount, raise a dispute, spot a delay, get a credit balance back. The design changes wherever two or more people fail the same task. *Status: not yet run.*
@@ -57,6 +61,7 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 | File | Contents |
 | --- | --- |
 | `prototype.html` | Clickable prototype (open in a browser; sample data only) |
+| `ops.html` | Operations queue for the disputes team (sample data) |
 | `index.html` | Dashboard |
 | `data.csv`, `analysis.py` | Complaint shares by category and the script behind the numbers |
 
