@@ -1,12 +1,12 @@
 # Complaint Radar
 
-[![Live](https://img.shields.io/badge/Try_the_prototype-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinav-tarkar.github.io/projects/complaint-radar/prototype.html) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Live](https://img.shields.io/badge/Try_the_prototype-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinav-tarkar.github.io/complaint-radar/prototype.html) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **Credit cards became the second-largest complaint category at the RBI Ombudsman in FY25.** This project turns that data into an in-app dispute tracker, built as a clickable prototype with a usability test plan.
 
-[**Try the prototype**](https://abhinav-tarkar.github.io/projects/complaint-radar/prototype.html) · [Live dashboard](https://abhinav-tarkar.github.io/projects/complaint-radar/) · [Portfolio](https://abhinav-tarkar.github.io/)
+[**Try the prototype**](https://abhinav-tarkar.github.io/complaint-radar/prototype.html) · [Live dashboard](https://abhinav-tarkar.github.io/complaint-radar/) · [Portfolio](https://abhinav-tarkar.github.io/)
 
-![Dispute tracker prototype](docs/prototype.png)
+![Dispute tracker prototype](docs/prototype.webp)
 
 ## The signal
 
@@ -28,17 +28,17 @@ An in-app dispute tracker with stage-by-stage status, an SLA countdown that turn
 
 ## The operations side
 
-A promised date only helps if the team can keep it. [`ops.html`](https://abhinav-tarkar.github.io/projects/complaint-radar/ops.html) is the disputes team's queue: every open dispute ranked by time left before its current step misses its SLA, breaches first, repeat callers breaking ties, with what the cardholder was told beside each one. Sample data and illustrative SLAs.
+A promised date only helps if the team can keep it. [`ops.html`](https://abhinav-tarkar.github.io/complaint-radar/ops.html) is the disputes team's queue: every open dispute ranked by time left before its current step misses its SLA, breaches first, repeat callers breaking ties, with what the cardholder was told beside each one. Sample data and illustrative SLAs.
 
 ## Usability test plan
 
 Five cardholders, five tasks: find status, understand interest on a disputed amount, raise a dispute, spot a delay, get a credit balance back. The design changes wherever two or more people fail the same task. *Status: not yet run.*
 
-![Complaint Radar dashboard](docs/screenshot.png)
+![Complaint Radar dashboard](docs/screenshot.webp)
 
 ## How to use
 
-**1. View it online (no setup).** Open the [clickable prototype](https://abhinav-tarkar.github.io/projects/complaint-radar/prototype.html). It works on phones and desktops.
+**1. View it online (no setup).** Open the [clickable prototype](https://abhinav-tarkar.github.io/complaint-radar/prototype.html). It works on phones and desktops.
 
 **2. Run it on your computer.** You need [Python 3](https://www.python.org/downloads/). Nothing else to install: the script uses only the standard library.
 
@@ -56,6 +56,16 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 
 **3. Reuse the data.** The CSV files open in Excel or Google Sheets and load with one line of pandas. Every row has a `source_url`, so you can check any number against the original release. For the same data across all projects, see [India Payments Data](https://github.com/abhinav-tarkar/india-payments-data).
 
+## Data dates and checks
+
+Data as of **31 March 2025**. Each row has an `as_of` date: the last day of the period it describes, not the day it was published.
+
+```bash
+python3 validate.py
+```
+
+This checks the columns, number ranges, dates, source links and totals, and that the page shows the same figures. It runs on every push.
+
 ## Files
 
 | File | Contents |
@@ -63,7 +73,12 @@ To view the dashboard offline, open `index.html` in any browser (double-click it
 | `prototype.html` | Clickable prototype (open in a browser; sample data only) |
 | `ops.html` | Operations queue for the disputes team (sample data) |
 | `index.html` | Dashboard |
+| `validate.py` | Data checks |
 | `data.csv`, `analysis.py` | Complaint shares by category and the script behind the numbers |
+
+## Contributing
+
+Corrections are welcome, especially with a link to the official release. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

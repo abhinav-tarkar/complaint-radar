@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
 :root{color-scheme:light}
 /* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
 :root{
@@ -109,10 +114,11 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../../index.html">← Back to portfolio</a>
+  <a class="back" href="https://abhinav-tarkar.github.io/">← Back to portfolio</a>
   <header class="phead">
     <div class="eyebrow">Project 03 · Customer experience · RBI Ombudsman Annual Report 2024-25</div>
     <h1>Designing credit card disputes out of the ombudsman queue</h1>
@@ -120,6 +126,7 @@ a{text-underline-offset:3px}
   </header>
   <div class="kpis"><div class="kpi"><b>13.34 lakh</b><span>complaints under RB-IOS, FY25 (+13.55%)</span></div><div class="kpi warn"><b>50,811</b><span>credit card complaints, FY25</span></div><div class="kpi warn"><b>+20.04%</b><span>credit card complaints, year on year</span></div><div class="kpi"><b>2nd</b><span>largest complaint category, after loans</span></div></div>
   
+  <p class="src" style="margin-bottom:1rem">Data as of <time id="as-of" datetime="2025-03-31">31 March 2025</time>. Figures cover FY 2024-25, the latest annual report used here.</p>
   <div class="grid2">
     <div class="panel"><h3>Complaints by category</h3><p class="src">Share of complaints received at RBI Ombudsman offices, FY25</p><div id="a"></div></div>
     <div class="panel"><h3>Credit card complaints</h3><p class="src">Count. FY24 derived from the reported 20.04% growth.</p><div id="b"></div></div>
@@ -182,7 +189,7 @@ a{text-underline-offset:3px}
     <p class="src">Sample data and illustrative SLAs.</p>
 
     <h2>Method</h2>
-    <p>Category shares and counts come from RBI's Annual Report of the Ombudsman Scheme 2024-25. FY24 credit card complaints (42,328) are derived by dividing the FY25 count by 1.2004. The data and the script are in this folder; the SQL version is in the <a href="../../sql/index.html">data workbench</a>.</p>
+    <p>Category shares and counts come from RBI's Annual Report of the Ombudsman Scheme 2024-25. FY24 credit card complaints (42,328) are derived by dividing the FY25 count by 1.2004. The data and the script are in this folder; the SQL version is in the <a href="https://abhinav-tarkar.github.io/sql/">data workbench</a>.</p>
   </div>
 
   <footer>
