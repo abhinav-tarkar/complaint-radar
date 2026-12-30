@@ -18,7 +18,7 @@
 
 ## Why customers escalate
 
-From two years in customer care: people escalate when they can't see what is happening to a dispute. They get a reference number, no timeline, and call again to explain the problem from the start.
+From two years in customer care, and again at Axis Bank: people escalate when they can't see what is happening to a dispute. They get a reference number, no timeline, and call again to explain the problem from the start.
 
 ## The product
 
