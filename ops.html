@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dispute Ops Queue</title>
 <meta name="description" content="Operations view for the Complaint Radar dispute tracker: every open dispute ranked by time left before its SLA breaches. Sample data.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -94,7 +91,10 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
+<link rel="preload" href="https://abhinav-tarkar.github.io/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://abhinav-tarkar.github.io/assets/study.css">
 </head>
 <body>
 <style>
@@ -125,7 +125,7 @@ tr:last-child td{border-bottom:0}
 .slatable{min-width:520px}
 </style>
 <div class="wrap">
-  <a class="back" href="index.html">← Back to Complaint Radar</a>
+  <div class="top"><a class="me" href="https://abhinav-tarkar.github.io/">Abhinav Tarkar</a><a href="https://abhinav-tarkar.github.io/complaint-radar/">Complaint Radar</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
   <header class="ophead">
     <div class="eyebrow">Prototype · Complaint Radar · operations view</div>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Work the disputes about to breach first</h1>
@@ -230,5 +230,6 @@ tr:last-child td{border-bottom:0}
   fs.addEventListener("change",render); ft.addEventListener("change",render); render();
 })();
 </script>
+<script src="https://abhinav-tarkar.github.io/assets/study.js" defer></script>
 </body>
 </html>
