@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Complaint Radar</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Complaint Radar">
+<meta property="og:description" content="RBI Ombudsman FY25: credit cards are the second-largest complaint category. An in-app dispute tracker that keeps disputes out of the ombudsman queue.">
+<meta property="og:url" content="https://abhinav-tarkar.github.io/complaint-radar/">
+<meta property="og:image" content="https://abhinav-tarkar.github.io/complaint-radar/docs/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abhinav-tarkar.github.io/complaint-radar/docs/og.jpg">
 <meta name="description" content="RBI Ombudsman FY25: credit cards are the second-largest complaint category. An in-app dispute tracker that keeps disputes out of the ombudsman queue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,7 +135,24 @@ a{text-underline-offset:3px}
   </header>
   <div class="kpis"><div class="kpi"><b>13.34 lakh</b><span>complaints under RB-IOS, FY25 (+13.55%)</span></div><div class="kpi warn"><b>50,811</b><span>credit card complaints, FY25</span></div><div class="kpi warn"><b>+20.04%</b><span>credit card complaints, year on year</span></div><div class="kpi"><b>2nd</b><span>largest complaint category, after loans</span></div></div>
   
-  <p class="src" style="margin-bottom:1rem">Data as of <time id="as-of" datetime="2025-03-31">31 March 2025</time>. Figures cover FY 2024-25, the latest annual report used here.</p>
+<style>
+.sum{display:grid;gap:var(--s3);margin-top:var(--s5);padding:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);scroll-margin-top:16px}
+.sum h2{margin:0;font-size:1.35rem}
+.sum dl{margin:0;display:grid;grid-template-columns:minmax(9rem,auto) minmax(0,1fr);gap:var(--s2) var(--s5)}
+.sum dt{font-weight:600}.sum dd{margin:0;max-width:68ch}
+@media (max-width:640px){.sum dl{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:var(--s3)}}
+</style>
+<section class="sum" id="summary" aria-label="One-minute summary">
+<h2>In one minute</h2>
+<dl>
+<dt>Problem</dt><dd>Credit card complaints to the RBI Ombudsman rose 20% in FY25, to 50,811. A customer who raises a dispute often gets a reference number and no timeline.</dd>
+<dt>Constraint</dt><dd>The bank doesn't control every step. A merchant can have about 18 days to reply on Visa, and it varies by network.</dd>
+<dt>Insight</dt><dd>In my customer care work, most "where is my refund?" calls asked for something the company already knew but didn't show.</dd>
+<dt>Trade-off</dt><dd>Showing a date creates a promise. I accept that pressure on the operations team in return for fewer repeat calls.</dd>
+<dt>What I'd change</dt><dd>I built the operations queue before testing the customer's side. I'd test with 5 cardholders first.</dd>
+</dl>
+</section>
+  <p class="src" style="margin:1.5rem 0 1rem">Data as of <time id="as-of" datetime="2025-03-31">31 March 2025</time>. Figures cover FY 2024-25, the latest annual report used here.</p>
   <div class="grid2">
     <div class="panel"><h3>Complaints by category</h3><p class="src">Share of complaints received at RBI Ombudsman offices, FY25</p><div id="a"></div></div>
     <div class="panel"><h3>Credit card complaints</h3><p class="src">Count. FY24 derived from the reported 20.04% growth.</p><div id="b"></div></div>
@@ -170,12 +196,26 @@ a{text-underline-offset:3px}
       <li><b>Guardrails:</b> chargeback loss rate, time to first response, CSAT on resolved disputes.</li>
     </ul>
 
-    <h2>Risks and trade-offs</h2>
+    <h2>Risks</h2>
     <ul>
       <li>Showing a timeline creates a promise. Dates must come from real SLAs, not hopeful estimates.</li>
       <li>Operations teams may resist new visibility. Shared SLA dashboards make the tracker a tool for them too.</li>
       <li>Automating refunds needs clean account data. Start with customers who have a verified linked account.</li>
     </ul>
+
+    <h2 id="next">Trade-offs and next iteration</h2>
+    <ul>
+      <li><b>Visibility before speed.</b> The tracker doesn't settle a dispute faster by itself. It stops the customer having to chase.</li>
+      <li><b>The queue ranks by time left, not by amount.</b> Promised dates are kept, but a large dispute can sit below a small one.</li>
+      <li><b>Automatic refunds only for verified accounts.</b> It is safer, but some customers still need a manual step.</li>
+    </ul>
+    <h3>What I'd do next</h3>
+    <ol>
+      <li>Run the prototype test with 5 cardholders who raised a dispute in the last year.</li>
+      <li>Walk through the queue with someone who works disputes, and check the stages and SLAs.</li>
+      <li>Measure repeat contacts per dispute before launch, so there is something to compare with.</li>
+    </ol>
+    <p><b>I'd stop if</b> cardholders can find the status but still want to call. Then the problem is trust or speed, not visibility.</p>
 
     <h2 id="discovery">Prototype and test plan</h2>
     <p>I built the dispute tracker as a clickable prototype so it can be tested with real cardholders before anyone writes production code. It covers checking status, raising a dispute, a delayed step and sending a credit balance back to the bank.</p>
