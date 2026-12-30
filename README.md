@@ -76,6 +76,7 @@ This checks the columns, number ranges, dates, source links and totals, and that
 | `ops.html` | Operations queue for the disputes team (sample data) |
 | `index.html` | Dashboard |
 | `validate.py` | Data checks |
+| `board.js`, `board.css`, `page.js`, `fonts/` | The disputes board (sample data, ranking, moving rows) and the look shared by all three pages |
 | `data.csv`, `analysis.py` | Complaint shares by category and the script behind the numbers |
 
 ## Contributing

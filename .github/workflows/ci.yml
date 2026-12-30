@@ -4,9 +4,9 @@ name: CI
 on:
   push:
     branches: [main]
-    paths: ["**.csv", "**.py", "**.html", ".github/workflows/ci.yml"]
+    paths: ["**.csv", "**.py", "**.html", "**.js", "**.css", ".github/workflows/ci.yml"]
   pull_request:
-    paths: ["**.csv", "**.py", "**.html", ".github/workflows/ci.yml"]
+    paths: ["**.csv", "**.py", "**.html", "**.js", "**.css", ".github/workflows/ci.yml"]
 
 permissions:
   contents: read

@@ -5,141 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dispute Tracker Prototype</title>
 <meta name="description" content="Clickable prototype of an in-app credit card dispute tracker, with a 5-person usability test plan.">
+<link rel="canonical" href="https://abhinav-tarkar.github.io/complaint-radar/prototype.html">
+<meta name="theme-color" content="#e9edf0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101b26" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a2a39'/%3E%3Ccircle cx='17' cy='20' r='7' fill='%23ff7a66'/%3E%3Ccircle cx='17' cy='44' r='7' fill='%235fdab0'/%3E%3Cpath d='M32 20h22M32 44h16' stroke='%23ffcf33' stroke-width='7'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="board.css">
 <style>
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
-
-:root{color-scheme:light}
-/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
-:root{
-  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
-  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
-  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wrap{max-width:1040px; margin:0 auto}
-h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
-h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
-h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
-h3{font-size:1.25rem; font-weight:650}
-p{margin:0; max-width:65ch}
-a{color:var(--accent); text-underline-offset:3px}
-a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-section{padding-block:var(--s8) 0}
-.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
-.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
-  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
-.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
-.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
-.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
-  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
-.btn.ghost{background:transparent; color:var(--accent)}
-.btn:hover{filter:brightness(1.08)}
-.chart{width:100%; height:auto; display:block}
-.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
-.chart .grid{stroke:var(--line); stroke-width:1}
-.src{font-size:.8rem; color:var(--muted)}
-footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
-@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
-
-:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
-.back:hover{color:var(--ink)}
-</style>
-<style id="minimal-theme">
-/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
-   Same fonts, quiet lowercase labels, no entrance animation. */
-:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
-  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
-  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
-:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
-body{-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:600; letter-spacing:-.02em}
-.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
-table th{text-transform:lowercase; letter-spacing:0}
-/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
-body a{color:inherit; text-decoration-color:var(--line)}
-body a:hover{text-decoration-color:currentColor}
-body .kpi b{color:var(--ink); font-weight:500}
-body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
-body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
-body .btn:hover{filter:none}
-body .btn.ghost:hover{border-color:var(--ink)}
-body .chip.work{background:var(--subtle); color:var(--ink)}
-body .answer{border-left-color:var(--ink); background:transparent}
-.rise{animation:none}
-a{text-underline-offset:3px}
-</style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
-<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
-<link rel="preload" href="https://abhinav-tarkar.github.io/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://abhinav-tarkar.github.io/assets/study.css">
-</head>
-<body>
-<div class="wrap">
-  <div class="top"><a class="me" href="https://abhinav-tarkar.github.io/">Abhinav Tarkar</a><a href="https://abhinav-tarkar.github.io/complaint-radar/">Complaint Radar</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
-  <style>
-.proto-wrap{display:grid; grid-template-columns:400px 1fr; gap:var(--s7); align-items:start; padding-block:var(--s6)}
+.proto-wrap{display:grid; grid-template-columns:400px 1fr; gap:3rem; align-items:start; padding-block:2rem}
 .proto-wrap > *{min-width:0}
 .phone{width:100%; max-width:380px; margin:0 auto; border:10px solid var(--ink); border-radius:36px; background:var(--bg); overflow:hidden; box-shadow:0 30px 60px -35px rgba(17,26,46,.55)}
 section.screen{min-height:640px; display:flex; flex-direction:column; padding-block:0}
-.bar{display:flex; align-items:center; gap:var(--s3); padding:var(--s4); border-bottom:1px solid var(--line); background:var(--surface)}
-.bar b{font-family:var(--f-display); font-size:1.05rem}
-.bar button{border:0; background:none; color:var(--accent); font:600 .95rem var(--f-body); cursor:pointer; padding:0}
-.sbody{padding:var(--s4); display:grid; gap:var(--s4); align-content:start; flex:1}
-.cardface{border-radius:14px; padding:var(--s4); background:var(--ink); color:var(--bg); display:grid; gap:var(--s2)}
-.cardface .mono{font-size:.8rem; opacity:.8}
-.cardface b{font-family:var(--f-mono); font-size:1.5rem}
-.banner{display:grid; gap:var(--s2); padding:var(--s3) var(--s4); border-radius:10px; background:var(--signal-soft); font-size:.9rem}
-.row{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); padding:var(--s3) var(--s4); border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:.92rem; text-align:left; color:var(--ink); width:100%; font-family:var(--f-body); cursor:pointer}
-.row small{display:block; color:var(--muted); font-size:.8rem}
-.row .amt{font-family:var(--f-mono); white-space:nowrap}
-.pill{font:600 .72rem var(--f-mono); padding:.15rem .5rem; border-radius:999px; background:var(--accent-soft); color:var(--accent); white-space:nowrap}
+.phone .bar{display:flex; align-items:center; gap:.75rem; padding:1rem; border-bottom:1px solid var(--line); background:var(--surface)}
+.phone .bar b{font-family:"Barlow Condensed"; font-size:1.05rem}
+.phone .bar button{border:0; background:none; color:var(--accent); font:600 .95rem Barlow; cursor:pointer; padding:0}
+.sbody{padding:1rem; display:grid; gap:1rem; align-content:start; flex:1}
+.cardface{border-radius:14px; padding:1rem; background:var(--ink); color:var(--bg); display:grid; gap:.5rem}
+.cardface .mono{font-size:.92rem; opacity:.8}
+.cardface b{font-family:"Barlow Condensed"; font-size:1.5rem}
+.banner{display:grid; gap:.5rem; padding:.75rem 1rem; border-radius:10px; background:var(--signal-soft); font-size:.9rem}
+.phone .row{display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding:.75rem 1rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:.92rem; text-align:left; color:var(--ink); width:100%; font-family:Barlow; cursor:pointer}
+.phone .row small{display:block; color:var(--muted); font-size:.92rem}
+.phone .row .amt{font-family:"Barlow Condensed"; white-space:nowrap}
+.pill{font:600 1.02rem "Barlow Condensed"; padding:.15rem .5rem; border-radius:999px; background:var(--accent-soft); color:var(--accent); white-space:nowrap}
 .pill.late{background:var(--signal-soft); color:var(--signal)}
 .pill.ok{background:color-mix(in srgb, var(--good) 15%, transparent); color:var(--good)}
 .stages{list-style:none; margin:0; padding:0; display:grid}
-.stages li{display:grid; grid-template-columns:22px 1fr; gap:var(--s3); padding-bottom:var(--s4); position:relative}
+.stages li{display:grid; grid-template-columns:22px 1fr; gap:.75rem; padding-bottom:1rem; position:relative}
 .stages li::before{content:""; position:absolute; left:10px; top:22px; bottom:0; width:2px; background:var(--line)}
 .stages li:last-child::before{display:none}
 .dot{width:22px; height:22px; border-radius:50%; border:2px solid var(--line); background:var(--surface); display:grid; place-items:center; font-size:.7rem; color:var(--bg)}
 .done .dot{background:var(--good); border-color:var(--good)}
 .now .dot{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft)}
-.stages small{display:block; color:var(--muted); font-size:.8rem}
-.sla{display:flex; justify-content:space-between; align-items:center; gap:var(--s3); padding:var(--s3) var(--s4); border-radius:10px; background:var(--accent-soft); font-size:.9rem}
+.stages small{display:block; color:var(--muted); font-size:.92rem}
+.sla{display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding:.75rem 1rem; border-radius:10px; background:var(--accent-soft); font-size:.9rem}
 .sla.late{background:var(--signal-soft)}
-.sla b{font-family:var(--f-mono)}
-.chips{display:flex; flex-wrap:wrap; gap:var(--s2)}
-.chips button{font:500 .85rem var(--f-body); padding:.45rem .8rem; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
+.sla b{font-family:"Barlow Condensed"}
+.chips{display:flex; flex-wrap:wrap; gap:.5rem}
+.chips button{font:500 .85rem Barlow; padding:.45rem .8rem; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer}
 .chips button[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
 .full{width:100%; justify-content:center}
-.note{font-size:.82rem; color:var(--muted)}
-.tests{display:grid; gap:var(--s4)}
-.tests ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s3)}
-.toggle{display:flex; gap:var(--s3); align-items:center; flex-wrap:wrap; font-size:.9rem}
+.note{font-size:.92rem; color:var(--muted)}
+.tests{display:grid; gap:1rem}
+.tests ol{margin:0; padding-left:1.2rem; display:grid; gap:.75rem}
+.toggle{display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; font-size:.9rem}
 @media (max-width:860px){ .proto-wrap{grid-template-columns:1fr} }
+.phone{border-radius:30px;box-shadow:none}.phone .bar{min-height:58px}.phone .bar b{font-size:1.5rem}.phone .bar button{min-height:44px;font-size:1rem}.phone .row,.cardface,.banner,.sla{border-radius:6px}.phone p{max-width:none}.cardface{background:var(--board);color:var(--btxt)}.cardface b{font-size:2.3rem;line-height:1}.cardface .mono{font-size:1rem}.sla b{font-size:1.3rem}.sla{transition:background-color .3s}.chips button{min-height:44px;font-size:1rem;border-radius:6px}.pill{border-radius:4px}.phone .btn{border-radius:6px;justify-content:center}.eyebrow{font-weight:600}.tests{gap:1.1rem}.tests h1{font-size:clamp(2.4rem,5vw,3.6rem)}.toggle label{display:inline-flex;gap:10px;align-items:center;min-height:44px}.toggle input{width:22px;height:22px;accent-color:var(--accent)}.muted{color:var(--muted)}.stages small{font-size:.98rem}.dot{color:var(--on)}
+@media(prefers-reduced-motion:no-preference){.screen:not([hidden]) .sbody{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateX(14px)}}.sla.late{animation:late .5s ease-out 1}@keyframes late{40%{transform:scale(1.03)}}}
 </style>
-
+</head>
+<body>
+<main class="page"><nav class="bar0" aria-label="Site"><a href="https://abhinav-tarkar.github.io/"><b>Abhinav Tarkar</b></a><a href="https://abhinav-tarkar.github.io/complaint-radar/">Complaint Radar</a><a href="ops.html">Team</a><button type="button" class="theme">Dark</button></nav>
 <div class="proto-wrap">
   <div>
     <div class="phone" aria-label="Clickable prototype of a card app dispute tracker">
@@ -158,7 +74,7 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
 
       <!-- Dispute list -->
       <section class="screen" id="s-list" hidden>
-        <div class="bar"><button type="button" data-go="s-home">← Back</button><b>Disputes</b></div>
+        <div class="bar"><button type="button" data-go="s-home">Back</button><b>Disputes</b></div>
         <div class="sbody">
           <button class="row" type="button" data-go="s-detail"><span>Duplicate charge · ShopKart<small>DSP-20418 · raised 2 Nov</small></span><span class="pill" id="list-pill">Update by 14 Nov</span></button>
           <div id="new-dispute-row" hidden><button class="row" type="button" data-go="s-done"><span>Not received · ShopKart<small>DSP-20431 · raised today</small></span><span class="pill">Update by 13 Nov</span></button></div>
@@ -168,7 +84,7 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
 
       <!-- Dispute detail -->
       <section class="screen" id="s-detail" hidden>
-        <div class="bar"><button type="button" data-go="s-list">← Back</button><b>DSP-20418</b></div>
+        <div class="bar"><button type="button" data-go="s-list">Back</button><b>DSP-20418</b></div>
         <div class="sbody">
           <div><b>Duplicate charge · ShopKart</b><div class="note">₹3,499 charged twice on 31 Oct</div></div>
           <div class="sla" id="sla"><span id="sla-text">Next update by</span><b id="sla-date">14 Nov · 5 days</b></div>
@@ -186,7 +102,7 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
 
       <!-- Raise dispute -->
       <section class="screen" id="s-new" hidden>
-        <div class="bar"><button type="button" data-go="s-home">← Back</button><b>Question a charge</b></div>
+        <div class="bar"><button type="button" data-go="s-home">Back</button><b>Question a charge</b></div>
         <div class="sbody">
           <div class="row" style="cursor:default"><span>ShopKart Online<small>8 Nov</small></span><span class="amt">₹2,199</span></div>
           <div class="eyebrow">What went wrong?</div>
@@ -203,7 +119,7 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
 
       <!-- Confirmation -->
       <section class="screen" id="s-done" hidden>
-        <div class="bar"><button type="button" data-go="s-home">← Home</button><b>Dispute raised</b></div>
+        <div class="bar"><button type="button" data-go="s-home">Home</button><b>Dispute raised</b></div>
         <div class="sbody">
           <div class="sla"><span>Reference</span><b>DSP-20431</b></div>
           <p><b>We'll update you by 13 Nov.</b> You'll get an SMS and a notification at every step.</p>
@@ -218,7 +134,7 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
 
       <!-- Refund credit balance -->
       <section class="screen" id="s-refund" hidden>
-        <div class="bar"><button type="button" data-go="s-home">← Back</button><b>Credit balance</b></div>
+        <div class="bar"><button type="button" data-go="s-home">Back</button><b>Credit balance</b></div>
         <div class="sbody">
           <p>You have <b>₹1,240</b> more on your card than you owe, from a refund on 28 Oct.</p>
           <div class="row" style="cursor:default"><span>Send to<small>Savings account ·· 3307 (linked)</small></span><span class="pill ok">Verified</span></div>
@@ -231,11 +147,10 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
   </div>
 
   <div class="tests">
-    <div class="eyebrow">Prototype · Complaint Radar</div>
-    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Dispute tracker, clickable</h1>
+        <h1>Dispute tracker, clickable</h1>
     <p class="muted">Tap through it like a cardholder would. All names and amounts are sample data. This is the solution from my Complaint Radar project, built so it can be put in front of real users.</p>
-    <div class="toggle"><span class="chip">Demo control</span><label><input type="checkbox" id="late"> Show the merchant step running late</label></div>
-    <h3>Usability test plan · 5 cardholders</h3>
+    <div class="toggle"><label><input type="checkbox" id="late"> Show the merchant step running late</label></div>
+    <h3>Usability test plan: 5 cardholders</h3>
     <ol>
       <li><b>Find status.</b> "You disputed a ShopKart charge last week. When will you hear back?" Success: names 14 Nov within 30 seconds, without help.</li>
       <li><b>Understand money.</b> "Will you pay interest on the disputed ₹3,499?" Success: answers no, from the temporary-credit step.</li>
@@ -245,7 +160,7 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
     </ol>
     <p class="muted">For each task I'll record time, success, and the words people use. The design changes if two or more of five people fail the same task.</p>
     <p class="src">Status of testing: not yet run. Results will be added here.</p>
-    <p><a href="ops.html">See the same disputes from the operations team's side →</a></p>
+    <p><a href="ops.html">See the same disputes from the operations team's side</a></p>
   </div>
 </div>
 
@@ -270,8 +185,8 @@ section.screen{min-height:640px; display:flex; flex-direction:column; padding-bl
 })();
 </script>
 
-  <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
-</div>
-<script src="https://abhinav-tarkar.github.io/assets/study.js" defer></script>
+<footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
+</main>
+<script src="page.js"></script>
 </body>
 </html>
