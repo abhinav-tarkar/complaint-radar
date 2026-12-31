@@ -61,3 +61,8 @@ details{border-top:3px solid var(--ink);margin-top:40px}details+details,details+
 .head{padding:44px 0 52px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;font-size:11pt}.theme,.next,.tools,summary::after,.links{display:none}details::details-content{content-visibility:visible!important;display:block!important}.dark{-webkit-print-color-adjust:exact;print-color-adjust:exact}.row,.job,tr{break-inside:avoid}}
+
+/* the queue is drawn by script: hold its space so nothing below it jumps */
+@media screen{.board[data-board=full]:empty{min-height:100vh}.tally:empty{min-height:86px}}
+@media screen and (max-width:1100px){.tally:empty{min-height:135px}}
+@media screen and (max-width:640px){.tally:empty{min-height:229px}}
