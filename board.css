@@ -55,5 +55,9 @@ details{border-top:3px solid var(--ink);margin-top:40px}details+details,details+
 .span{display:grid;gap:14px;background:var(--board);color:var(--btxt);padding:22px 20px}.span h3{color:inherit}.span p{max-width:70ch}.span .soft{color:var(--bsoft)}.span label{color:var(--bsoft)}.span label b{color:var(--btxt)}.span :focus-visible{outline-color:var(--yellow)}.span input{display:block;width:100%;height:44px;margin:0;accent-color:var(--yellow)}.lanes{position:relative;display:grid;gap:7px;padding-bottom:34px}.lanes::before,.lanes .mark{content:"";position:absolute;top:-4px;bottom:26px;left:calc(30/40*100%);border-left:3px solid #d69183}.lanes .mark{border:0;top:auto;bottom:0;left:calc(30/40*100% + 9px);font-size:15px;color:#d69183;line-height:1.2}
 .lanes div{display:grid;gap:4px}.lanes div span{font-weight:600}.lanes div i{display:block;height:18px;order:2;background:var(--s);transform-origin:0 0;transform:translateX(calc(var(--a)/40*100%)) scaleX(calc(var(--d)/40));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .span .sum{font:600 1.6rem/1.15 "Barlow Condensed",sans-serif;min-height:2.4em}.span .late{color:#d69183}
+/* the entrance is painted in this project's own colour, edge to edge, in both modes */
+.bar0,.head{--ink:#24262a;--muted:#302d24;--accent:#24262a;background:#b39c6e;color:var(--ink);box-shadow:0 0 0 100vmax #b39c6e;clip-path:inset(0 -100vmax)}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.head{padding:44px 0 52px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff;font-size:11pt}.theme,.next,.tools,summary::after,.links{display:none}details::details-content{content-visibility:visible!important;display:block!important}.dark{-webkit-print-color-adjust:exact;print-color-adjust:exact}.row,.job,tr{break-inside:avoid}}
